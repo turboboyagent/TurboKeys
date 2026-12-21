@@ -4,7 +4,7 @@
 
 **Музыкальная клавиатура и студия для Mac.** Сыграй аккорд одной рукой, а другой меняй звук мышью. Запиши ударные, добавь бас и сыграй на пианино поверх обеих партий. Все звуки уже в приложении, играть можно без интернета.
 
-[Скачать DMG для Apple Silicon](https://github.com/turboboyagent/turboboy-keys/releases/download/v0.4.2/TurboKeys-0.4.2-arm64.dmg) · [Релиз и SHA-256](https://github.com/turboboyagent/turboboy-keys/releases/tag/v0.4.2) · [English](README.md)
+[Скачать DMG для Apple Silicon](https://github.com/turboboyagent/TurboKeys/releases/download/v0.4.2/TurboKeys-0.4.2-arm64.dmg) · [Релиз и SHA-256](https://github.com/turboboyagent/TurboKeys/releases/tag/v0.4.2) · [English](README.md)
 
 ![TurboKeys в цвете «Малахит · орех»](docs/instrument-ru.png)
 
@@ -74,8 +74,8 @@
 Нужен Mac с Apple Silicon, свежий Xcode и SDK macOS 26 или новее. Целевая система — macOS 14. Приложение использует Swift, C++17 и системные фреймворки. При первой сборке скрипт загрузит [три архива звуков CC0](THIRD_PARTY.md) и сверит SHA-256.
 
 ```sh
-git clone https://github.com/turboboyagent/turboboy-keys.git
-cd turboboy-keys
+git clone https://github.com/turboboyagent/TurboKeys.git
+cd TurboKeys
 ./Scripts/build.sh
 ./Scripts/test.sh
 ./Scripts/dmg.sh

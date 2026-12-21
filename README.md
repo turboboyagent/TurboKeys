@@ -4,7 +4,7 @@
 
 **Turn your Mac keyboard into a 25-key instrument and loop studio.** Play a chord with one hand, shape it with the mouse, then layer drums, bass and keys. The sounds are built in. You can play offline.
 
-[Download the DMG for Apple Silicon](https://github.com/turboboyagent/turboboy-keys/releases/download/v0.4.2/TurboKeys-0.4.2-arm64.dmg) · [Release notes and SHA-256](https://github.com/turboboyagent/turboboy-keys/releases/tag/v0.4.2) · [По-русски](README.ru.md)
+[Download the DMG for Apple Silicon](https://github.com/turboboyagent/TurboKeys/releases/download/v0.4.2/TurboKeys-0.4.2-arm64.dmg) · [Release notes and SHA-256](https://github.com/turboboyagent/TurboKeys/releases/tag/v0.4.2) · [По-русски](README.ru.md)
 
 ![TurboKeys in the Malachite and Walnut finish with the default QWERTY layout](docs/instrument.png)
 
@@ -74,8 +74,8 @@ Choose one of four finishes under **Appearance**. Drag an empty part of the pane
 Use an Apple Silicon Mac with a recent Xcode toolchain and the macOS 26 SDK or newer. The deployment target is macOS 14. Building uses Swift, C++17 and system frameworks. The first build fetches [three pinned CC0 sound archives](THIRD_PARTY.md) and checks their SHA-256 digests.
 
 ```sh
-git clone https://github.com/turboboyagent/turboboy-keys.git
-cd turboboy-keys
+git clone https://github.com/turboboyagent/TurboKeys.git
+cd TurboKeys
 ./Scripts/build.sh
 ./Scripts/test.sh
 ./Scripts/dmg.sh
