@@ -5,7 +5,7 @@ import AVFoundation
 @main enum TakeCheck {
     static func main() throws {
         let sound=Sound()
-        try sound.prepare(resources:URL(fileURLWithPath:"build/TurboCase.app/Contents/Resources/FreePats"))
+        try sound.prepare(resources:URL(fileURLWithPath:"build/TurboKeys.app/Contents/Resources/FreePats"))
         defer {sound.engine.stop()}
         sound.engine.mainMixerNode.outputVolume=0
         let live=LiveCapture()

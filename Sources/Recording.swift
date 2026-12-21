@@ -35,14 +35,14 @@ final class LiveCapture {
     var failure:(Error)->Void={_ in}
     var timeout:()->Void={}
     static var directory:URL {
-        FileManager.default.urls(for:.musicDirectory,in:.userDomainMask)[0].appendingPathComponent("TurboCase",isDirectory:true)
+        FileManager.default.urls(for:.musicDirectory,in:.userDomainMask)[0].appendingPathComponent("TurboKeys",isDirectory:true)
     }
     func start(_ sound:Sound,in folder:URL=directory) throws ->URL {
         guard writer==nil,sound.engine.isRunning else {throw CocoaError(.fileWriteUnknown)}
         try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
         let formatter=DateFormatter()
         formatter.dateFormat="yyyy-MM-dd HH.mm.ss"
-        let name="TurboCase "+formatter.string(from:Date())+" "+String(UUID().uuidString.prefix(6))
+        let name="TurboKeys "+formatter.string(from:Date())+" "+String(UUID().uuidString.prefix(6))
         let url=folder.appendingPathComponent(name+".wav")
         let writer=try WaveWriter(url)
         self.writer=writer

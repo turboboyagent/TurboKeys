@@ -1,20 +1,20 @@
-<img align="right" src="docs/TurboCase.png" width="116" alt="TurboCase">
+<img align="right" src="docs/TurboKeys.png" width="116" alt="TurboKeys">
 
-# TurboCase
+# TurboKeys
 
 **Turn your Mac keyboard into a 25-key instrument and loop studio.** Play a chord with one hand, shape it with the mouse, then layer drums, bass and keys. The sounds are built in. You can play offline.
 
-[Download the DMG for Apple Silicon](https://github.com/turboboyagent/turboboy-keys/releases/download/v0.4.1/TurboCase-0.4.1-arm64.dmg) · [Release notes and SHA-256](https://github.com/turboboyagent/turboboy-keys/releases/tag/v0.4.1) · [По-русски](README.ru.md)
+[Download the DMG for Apple Silicon](https://github.com/turboboyagent/turboboy-keys/releases/download/v0.4.2/TurboKeys-0.4.2-arm64.dmg) · [Release notes and SHA-256](https://github.com/turboboyagent/turboboy-keys/releases/tag/v0.4.2) · [По-русски](README.ru.md)
 
-![TurboCase in the Malachite and Walnut finish with the default QWERTY layout](docs/instrument.png)
+![TurboKeys in the Malachite and Walnut finish with the default QWERTY layout](docs/instrument.png)
 
 ## First launch
 
-Requires **Apple Silicon and macOS 14 or later**. The disk image includes the app, all 40 percussion sounds and five playable demos. Drag TurboCase to Applications, eject the disk image and launch the app from Applications.
+Requires **Apple Silicon and macOS 14 or later**. The disk image includes the app, all 40 percussion sounds and five playable demos. Drag TurboKeys to Applications, eject the disk image and launch the app from Applications.
 
 This release is ad hoc signed and has not been notarized by Apple. macOS may block the first launch. Review [Apple’s guidance for downloaded apps](https://support.apple.com/en-us/102445) and verify the checksum before deciding whether to open it.
 
-The app follows the first supported language in your macOS preferences and defaults to English. Choose **TurboCase → Language → English / Русский** or open Settings with **⌘,**. The change takes effect immediately and is remembered. The letters on the keys follow the active keyboard layout independently.
+The app follows the first supported language in your macOS preferences and defaults to English. Choose **TurboKeys → Language → English / Русский** or open Settings with **⌘,**. The change takes effect immediately and is remembered. The letters on the keys follow the active keyboard layout independently.
 
 ## Hear it play
 
@@ -63,7 +63,7 @@ Move the pointer to the top edge of the instrument. The square **Stop** button r
 
 The studio supports up to 32 tracks and 1, 2, 4 or 8 bars of 4/4. The five presets are FM Piano, Night Keys, Glass Bell, Tape Echo and Round Bass. Use **Kits → Eight Kicks** to compare bass drums across the first eight pads. Imported samples can be up to 12 seconds each. Projects hold up to 128 imported sounds totaling up to 48 MiB.
 
-Live WAV files go to **Music / TurboCase** at 48 kHz, 16-bit stereo. They include the loop and your playing, excluding the metronome and microphone. Switching apps ends the recording. A single take can run up to four hours. Save your project separately to edit the tracks later. After an interrupted session, the app can offer a backup of completed takes.
+Live WAV files go to **Music / TurboKeys** at 48 kHz, 16-bit stereo. They include the loop and your playing, excluding the metronome and microphone. Switching apps ends the recording. A single take can run up to four hours. Save your project separately to edit the tracks later. After an interrupted session, the app can offer a backup of completed takes.
 
 Choose one of four finishes under **Appearance**. Drag an empty part of the panel to move the window, or use its lower-right corner to resize it.
 
@@ -84,14 +84,14 @@ cd turboboy-keys
 The app and disk image appear in `build/`. Run tests in a logged-in desktop session with an audio output. The suite covers live WAV capture, offline rendering, per-track playback, timing, file validation, recovery, both languages and panel drawing. The packaging script verifies the disk image, mounts it read-only and tests the bundled sounds again. For a quick offline check of an existing build, run the following command.
 
 ```sh
-"build/TurboCase.app/Contents/MacOS/TurboCase" --check-bundle
+"build/TurboKeys.app/Contents/MacOS/TurboKeys" --check-bundle
 ```
 
 This version runs as a standalone instrument. External MIDI routing, plug-in hosting and Intel builds are outside its current scope.
 
 ## Developer
 
-Find **TurboBoy** on [GitHub](https://github.com/turboboyagent) and [Twitter / X](https://x.com/turb0_boy). Both links are available in **TurboCase → Developer** and **About TurboCase**.
+Find **TurboBoy** on [GitHub](https://github.com/turboboyagent) and [Twitter / X](https://x.com/turb0_boy). Both links are available in **TurboKeys → Developer** and **About TurboKeys**.
 
 ## License
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ./Scripts/mixer.sh
-if [[ ! -x "build/TurboCase.app/Contents/MacOS/TurboCase" ]]; then ./Scripts/build.sh; fi
+if [[ ! -x "build/TurboKeys.app/Contents/MacOS/TurboKeys" ]]; then ./Scripts/build.sh; fi
 mkdir -p .build
 base=(Sources/Localization.swift Sources/Recovery.swift Sources/Studio.swift Sources/Sound.swift Sources/Instrument.swift Sources/Recording.swift)
 check() {
@@ -23,6 +23,13 @@ check AudioCheck
 check PressureCheck Sources/Finish.swift Sources/Hardware.swift Sources/Lettering.swift
 check Preview Sources/Finish.swift Sources/Hardware.swift Sources/Lettering.swift Sources/Panel.swift
 check DeckCheck Sources/Finish.swift Sources/Hardware.swift Sources/Lettering.swift Sources/Panel.swift Sources/Deck.swift Sources/Assignments.swift
-"build/TurboCase.app/Contents/MacOS/TurboCase" --check-bundle
+"build/TurboKeys.app/Contents/MacOS/TurboKeys" --check-bundle
 plutil -lint Info.plist
-codesign --verify --strict "build/TurboCase.app"
+bundle=build/TurboKeys.app/Contents
+for key in CFBundleExecutable CFBundleName; do
+    test "$(plutil -extract "$key" raw "$bundle/Info.plist")" = TurboKeys
+done
+test "$(plutil -extract CFBundleIconFile raw "$bundle/Info.plist")" = TurboKeys.icns
+test -s "$bundle/Resources/TurboKeys.icns"
+echo "PASS TurboKeys app name, executable and icon"
+codesign --verify --strict "build/TurboKeys.app"

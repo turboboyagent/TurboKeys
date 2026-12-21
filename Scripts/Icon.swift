@@ -2,7 +2,12 @@ import AppKit
 
 // Recreate the artwork at each pixel size. Keep the keyboard and wordmark
 // independent so the type can be optically enlarged in the Dock.
-let dest = URL(fileURLWithPath:".build/TurboCase.iconset")
+let metadata = try Data(contentsOf:URL(fileURLWithPath:"Info.plist"))
+let info = try PropertyListSerialization.propertyList(from:metadata,format:nil) as? [String:Any]
+guard let title = info?["CFBundleName"] as? String, title == "TurboKeys" else {
+    fatalError("Expected TurboKeys in CFBundleName")
+}
+let dest = URL(fileURLWithPath:".build/\(title).iconset")
 try FileManager.default.createDirectory(at:dest,withIntermediateDirectories:true)
 func draw(_ n:Int) throws -> Data {
     let bitmap=NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:n,pixelsHigh:n,bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,bytesPerRow:0,bitsPerPixel:0)!
@@ -75,7 +80,7 @@ func draw(_ n:Int) throws -> Data {
         let font=NSFont.systemFont(ofSize:160,weight:.black)
         let rounded=NSFont(descriptor:font.fontDescriptor.withDesign(.rounded) ?? font.fontDescriptor,size:160) ?? font
         let label=NSMutableAttributedString(string:title,attributes:[.font:rounded,.foregroundColor:color(0xffffff),.kern:-2.3])
-        let accent=(title as NSString).range(of:"Case")
+        let accent=(title as NSString).range(of:"Keys")
         if accent.location != NSNotFound {label.addAttribute(.foregroundColor,value:color(0xffc55d),range:accent)}
         let size=label.size()
         let ratio=width/size.width
@@ -89,7 +94,7 @@ func draw(_ n:Int) throws -> Data {
         }
         cg.restoreGState()
     }
-    wordmark("TurboCase",n<=64 ? 778 : 751,807)
+    wordmark(title,n<=64 ? 774 : 747,818)
     NSGraphicsContext.restoreGraphicsState()
     return bitmap.representation(using:.png,properties:[:])!
 }

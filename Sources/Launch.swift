@@ -40,7 +40,7 @@ import UniformTypeIdentifiers
                             backing:.buffered,defer:false)
         casing.isOpaque=false;casing.backgroundColor = .clear
         casing.hasShadow=true
-        casing.title="TurboCase"
+        casing.title="TurboKeys"
         casing.acceptsMouseMovedEvents=true
         casing.isReleasedWhenClosed=false
         casing.collectionBehavior = [.fullScreenNone]
@@ -174,7 +174,7 @@ import UniformTypeIdentifiers
         let editor=Editor(surface)
         editor.selection=index
         let win=MapWindow(contentRect:NSRect(x:0,y:0,width:732,height:600),styleMask:[.titled,.closable],backing:.buffered,defer:false)
-        win.title=L("TurboCase  ·  Settings", "TurboCase  ·  Настройки")
+        win.title=L("TurboKeys  ·  Settings", "TurboKeys  ·  Настройки")
         win.isReleasedWhenClosed=false
         win.contentViewController=NSHostingController(rootView:Assignments(editor:editor))
         win.editor=editor;win.delegate=self
@@ -195,7 +195,7 @@ import UniformTypeIdentifiers
         deck?.orderOut(nil)
         if let manual,manual.isVisible {manual.makeKeyAndOrderFront(nil);return}
         let win=NSWindow(contentRect:NSRect(x:0,y:0,width:580,height:574),styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
-        win.title=L("TurboCase  ·  Guide", "TurboCase  ·  Инструкция")
+        win.title=L("TurboKeys  ·  Guide", "TurboKeys  ·  Инструкция")
         win.isReleasedWhenClosed=false
         let view=Guide(keys:surface.bindings.keys){ [weak self] in
             self?.manual?.close()
@@ -223,7 +223,7 @@ import UniformTypeIdentifiers
         let win=DeckPanel(contentRect:NSRect(x:0,y:0,width:440,height:548),styleMask:[.titled,.closable,.nonactivatingPanel,.utilityWindow],backing:.buffered,defer:false)
         win.isFloatingPanel=true;win.becomesKeyOnlyIfNeeded=true
         win.isReleasedWhenClosed=false;win.hidesOnDeactivate=true
-        win.title=L("TurboCase  ·  Studio", "TurboCase  ·  Студия")
+        win.title=L("TurboKeys  ·  Studio", "TurboKeys  ·  Студия")
         let view=Deck(studio:studio,wave:{[weak self] in self?.wave()},save:{[weak self] in self?.saveAs()},
                       bounce:{[weak self] in self?.bounce()},help:{[weak self] in self?.guide()})
         win.contentViewController=NSHostingController(rootView:view)
@@ -274,7 +274,7 @@ import UniformTypeIdentifiers
     private func target(_ ext:String,_ title:String)->URL? {
         let panel=NSSavePanel()
         panel.title=title
-        let base=studio.fileURL?.deletingPathExtension().lastPathComponent ?? "TurboCase"
+        let base=studio.fileURL?.deletingPathExtension().lastPathComponent ?? "TurboKeys"
         panel.nameFieldStringValue=base+"."+ext
         panel.allowedContentTypes=[UTType(filenameExtension:ext) ?? .data]
         panel.canCreateDirectories=true
@@ -403,9 +403,9 @@ import UniformTypeIdentifiers
     }
     private func refreshLanguage() {
         menu()
-        settings?.title=L("TurboCase  ·  Settings", "TurboCase  ·  Настройки")
-        manual?.title=L("TurboCase  ·  Guide", "TurboCase  ·  Инструкция")
-        deck?.title=L("TurboCase  ·  Studio", "TurboCase  ·  Студия")
+        settings?.title=L("TurboKeys  ·  Settings", "TurboKeys  ·  Настройки")
+        manual?.title=L("TurboKeys  ·  Guide", "TurboKeys  ·  Инструкция")
+        deck?.title=L("TurboKeys  ·  Studio", "TurboKeys  ·  Студия")
         surface.reloadLabels()
         settings?.editor?.names=surface.printLayer.names
     }
@@ -446,8 +446,8 @@ import UniformTypeIdentifiers
             let menu=NSMenu(title:title);item.submenu=menu;bar.addItem(item)
             return menu
         }
-        let app=submenu("TurboCase")
-        app.addItem(withTitle:L("About TurboCase", "О программе TurboCase"),action:#selector(about),keyEquivalent:"").target=self
+        let app=submenu("TurboKeys")
+        app.addItem(withTitle:L("About TurboKeys", "О программе TurboKeys"),action:#selector(about),keyEquivalent:"").target=self
         let profiles=NSMenu(title:L("Developer · TurboBoy","Разработчик · TurboBoy"))
         app.addItem(withTitle:profiles.title,action:nil,keyEquivalent:"").submenu=profiles
         for (index,profile) in Self.profiles.enumerated() {
@@ -469,8 +469,8 @@ import UniformTypeIdentifiers
             item.state=LanguageSettings.shared.choice == language ? .on : .off
         }
         app.addItem(.separator())
-        app.addItem(withTitle:L("Hide TurboCase", "Скрыть TurboCase"),action:#selector(NSApplication.hide(_:)),keyEquivalent:"h")
-        app.addItem(withTitle:L("Quit TurboCase", "Завершить TurboCase"),action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
+        app.addItem(withTitle:L("Hide TurboKeys", "Скрыть TurboKeys"),action:#selector(NSApplication.hide(_:)),keyEquivalent:"h")
+        app.addItem(withTitle:L("Quit TurboKeys", "Завершить TurboKeys"),action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
         let file=submenu(L("File", "Файл"))
         file.addItem(withTitle:L("New Project", "Новый проект"),action:#selector(fresh),keyEquivalent:"n").target=self
         file.addItem(withTitle:L("Open “After Hours” Demo", "Открыть пример «After Hours»"),action:#selector(openDemo),keyEquivalent:"").target=self

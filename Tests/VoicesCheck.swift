@@ -4,7 +4,7 @@ import Foundation
 @main enum VoicesCheck {
     static func main() throws {
         let sound=Sound()
-        try sound.prepare(resources:URL(fileURLWithPath:"build/TurboCase.app/Contents/Resources/FreePats"),offline:true)
+        try sound.prepare(resources:URL(fileURLWithPath:"build/TurboKeys.app/Contents/Resources/FreePats"),offline:true)
         let engine=sound.engine
         let buffer=AVAudioPCMBuffer(pcmFormat:engine.manualRenderingFormat,frameCapacity:512)!
         func rms(_ duration:Double) throws -> Double {

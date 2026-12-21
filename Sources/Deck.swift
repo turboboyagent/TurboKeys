@@ -351,7 +351,7 @@ struct Deck:View {
                         .controlSize(.small).help(url.lastPathComponent)
                 }
             }
-            Text(studio.recordingURL==nil ? L("Live recordings are saved in Music / TurboCase.", "Живая запись сохраняется в Музыка / TurboCase.") : L("●  Recording performance to WAV", "●  Идёт запись исполнения в WAV"))
+            Text(studio.recordingURL==nil ? L("Live recordings are saved in Music / TurboKeys.", "Живая запись сохраняется в Музыка / TurboKeys.") : L("●  Recording performance to WAV", "●  Идёт запись исполнения в WAV"))
                 .font(.caption).foregroundStyle(studio.recordingURL==nil ? Color.secondary : .red)
         }.padding(16).frame(width:440,height:548)
     }
@@ -407,8 +407,8 @@ struct Guide:View {
                         "A .tbkeys project stores hits, notes, durations, tempo, mute states, track settings and imported sounds. Reopen it with ⌘O. To use a different loop length, choose File → New Project.",
                         "Проект .tbkeys хранит удары, ноты, длительности, темп, приглушение, настройки партий и собственные сэмплы. ⌘O откроет его снова. Чтобы начать с другой длиной круга, выбери «Файл → Новый проект»."))
                     entry(L("Save your music   ⇧⌘R  or  ⌘E", "Сохранить музыку   ⇧⌘R  или  ⌘E"), L(
-                        "Press ⇧⌘R to record your whole performance for up to four hours, including improvisations over a loop. Press ⇧⌘R again to finish. Find the WAV in Music / TurboCase. Switching apps ends the recording. The microphone and metronome are excluded. Use ⌘E to export one cycle of the unmuted tracks.",
-                        "⇧⌘R включает запись всего исполнения. Играй сколько хочешь до четырёх часов, меняй звук и запускай круги. Нажми ⇧⌘R ещё раз. WAV появится в папке «Музыка / TurboCase». При переходе в другое приложение запись завершится. Микрофон и метроном в файл не попадают. ⌘E отдельно сохранит один ровный круг из слышимых дорожек с текущим звуком. Чтобы записать всю импровизацию поверх круга, используй ⇧⌘R."))
+                        "Press ⇧⌘R to record your whole performance for up to four hours, including improvisations over a loop. Press ⇧⌘R again to finish. Find the WAV in Music / TurboKeys. Switching apps ends the recording. The microphone and metronome are excluded. Use ⌘E to export one cycle of the unmuted tracks.",
+                        "⇧⌘R включает запись всего исполнения. Играй сколько хочешь до четырёх часов, меняй звук и запускай круги. Нажми ⇧⌘R ещё раз. WAV появится в папке «Музыка / TurboKeys». При переходе в другое приложение запись завершится. Микрофон и метроном в файл не попадают. ⌘E отдельно сохранит один ровный круг из слышимых дорожек с текущим звуком. Чтобы записать всю импровизацию поверх круга, используй ⇧⌘R."))
                     Divider()
                     entry(L("Panel", "Панель"), L(
                         "Scroll over a knob or fader to adjust it. Hold ⌥ for finer control, drag vertically or double-click to reset. The black dial selects a preset. The strips on the right control pitch bend and vibrato. Click the display or press ⌘K to remap the keys.",

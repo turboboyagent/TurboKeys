@@ -138,7 +138,7 @@ final class PrintLayer {
             bevel(NSRect(x:r.minX+3,y:403,width:r.width-6,height:177+dy),2,[.black.withAlphaComponent(0.28),.clear,.white.withAlphaComponent(0.045)],90)
             line(CGPoint(x:r.minX+3,y:582+dy),CGPoint(x:r.maxX-3,y:582+dy),.white.withAlphaComponent(0.24),0.8)
         }
-        text("TurboCase",148,377,25,ink,.bold,kern:0.65)
+        text("TurboKeys",148,377,25,ink,.bold,kern:0.65)
         text("25",258,377,14,ink,.bold,mono:true)
         for i in 0..<4 {
             let x:CGFloat=293+CGFloat(i)*9

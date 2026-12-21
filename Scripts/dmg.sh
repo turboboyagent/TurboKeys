@@ -1,14 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-name="TurboCase"
+name="TurboKeys"
 app="build/$name.app"
 version="$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")"
 output="$PWD/build/${name// /-}-$version-arm64.dmg"
 stage="$(mktemp -d .build/disk.XXXXXX)"
 mkdir "$stage/volume"
 codesign --verify --deep --strict "$app"
-"$app/Contents/MacOS/TurboCase" --check-bundle
+"$app/Contents/MacOS/TurboKeys" --check-bundle
 ditto --noextattr --norsrc "$app" "$stage/volume/$name.app"
 ln -s /Applications "$stage/volume/Applications"
 cat > "$stage/volume/Start Here · Установка.txt" <<TXT
@@ -44,7 +44,7 @@ mounted="$point/$name.app"
 test "$(readlink "$point/Applications")" = /Applications
 codesign --verify --deep --strict "$mounted"
 diff -qr "$app" "$mounted"
-"$mounted/Contents/MacOS/TurboCase" --check-bundle
+"$mounted/Contents/MacOS/TurboKeys" --check-bundle
 hdiutil detach -quiet "$point"
 trap - EXIT
 mv "$stage/validated.dmg" "$output"
