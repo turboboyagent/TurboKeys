@@ -1,6 +1,14 @@
 import AppKit
 import SwiftUI
 
+private final class CloseGuard:NSObject,NSWindowDelegate {
+    var attempted=0
+    func windowShouldClose(_ sender:NSWindow)->Bool {
+        attempted+=1
+        return false
+    }
+}
+
 @main enum DeckCheck {
     static func main() throws {
         _=NSApplication.shared
@@ -18,9 +26,33 @@ import SwiftUI
         let view=Deck(studio:studio,wave:{},save:{},bounce:{},help:{})
         let surface=PlayingSurface(frame:NSRect(x:0,y:0,width:1200,height:750),
             model:Instrument(studio),hardware:Hardware(NSRect(x:0,y:0,width:1200,height:750)),bindings:Bindings())
+        let window=FloatingCase(contentRect:surface.bounds,styleMask:[.borderless,.closable,.miniaturizable],backing:.buffered,defer:false)
+        let closeGuard=CloseGuard()
+        window.delegate=closeGuard
+        window.contentView=surface
+        window.keyboard=surface
+        let tools=surface.subviews.compactMap{$0 as? NSButton}.sorted{$0.tag<$1.tag}
+        precondition(tools.map{$0.tag}==[0,1,2,3])
+        var stopped=false,opened=false
+        surface.panic={stopped=true}
+        surface.openMapping={_ in opened=true}
+        for width in [920.0,1200,1760] {
+            surface.setFrameSize(NSSize(width:width,height:width/1.6))
+            surface.needsLayout=true
+            surface.layoutSubtreeIfNeeded()
+            for tool in tools {
+                tool.isHidden=false
+                let center=NSPoint(x:tool.frame.midX,y:tool.frame.midY)
+                precondition(surface.hitTest(surface.convert(center,to:surface.superview)) === tool)
+                if tool.tag != 1 {precondition(tool.sendAction(tool.action,to:tool.target))}
+            }
+        }
+        precondition(closeGuard.attempted==3 && stopped && opened)
+        print("PASS borderless close via delegate, cancel, stop, settings and button hit tests at three sizes")
         let editor=Editor(surface)
         let original=surface.bindings.keys
-        studio.demoKeys={ surface.printLayer.names[$0-48] }
+        let qwerty=Array("ZSXDCVGBHNJMQ2W3ER5T6Y7UI").map(String.init)
+        studio.demoKeys={ language.resolved == .en ? qwerty[$0-48] : surface.printLayer.names[$0-48] }
         func snapshot<V:View>(_ screen:V,_ name:String) throws {
             let v=NSHostingView(rootView:screen.background(Color(nsColor:.windowBackgroundColor)))
             let size=v.fittingSize
@@ -33,6 +65,8 @@ import SwiftUI
         }
         for lang in [AppLanguage.en, .ru, .en] {
             language.select(lang)
+            surface.reloadLabels()
+            precondition(tools[2].toolTip?.contains(lang == .en ? "Stop" : "Остановить") == true)
             precondition(LanguageSettings().choice == lang)
             precondition(Clip.titles.count==40 && Clip.titles[0] == (lang == .ru ? "Бочка 04" : "Kick 04"))
             precondition(Feel.soft.title == (lang == .ru ? "Мягко" : "Soft"))
@@ -47,7 +81,7 @@ import SwiftUI
             try snapshot(view,"tracks-full"+suffix)
             studio.focusPad(0)
             try snapshot(view,"library"+suffix)
-            studio.playDemo(0,cycle:true)
+            studio.playDemo(3,cycle:true)
             try snapshot(view,"demo"+suffix)
             studio.stop()
             let labels=original.map(KeyLegend.label)

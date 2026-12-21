@@ -5,7 +5,7 @@ import AVFoundation
     static func main() throws {
         _=NSApplication.shared
         let sound=Sound()
-        let assets=URL(fileURLWithPath:"build/Turboboy Keys.app/Contents/Resources/FreePats")
+        let assets=URL(fileURLWithPath:"build/TurboCase.app/Contents/Resources/FreePats")
         try sound.prepare(resources:assets,offline:true)
         let model=Studio(sound,automatic:false)
         let m=Instrument(model)

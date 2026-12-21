@@ -9,6 +9,12 @@ final class FloatingCase:NSWindow {
         if isKeyWindow, let keyboard, keyboard.input(event) {return}
         super.sendEvent(event)
     }
+    // A borderless case has no standard close button for AppKit to press.
+    // Ask the delegate directly so the regular save / cancel flow still runs.
+    override func performClose(_ sender:Any?) {
+        guard attachedSheet == nil else {return}
+        if delegate?.windowShouldClose?(self) != false {close()}
+    }
     private func limits(_ screen:NSScreen) -> (CGFloat,CGFloat) {
         let r=screen.visibleFrame
         let maximum=min(1760, r.width-24, (r.height-24)*1.6)
@@ -28,14 +34,13 @@ final class FloatingCase:NSWindow {
     }
 }
 
-// Keep the glyph centered in a square of integral display points. The overlay
-// forwards hits to PlayingSurface, so clicking a tool never steals key input.
-private final class CaseTool:NSView {
+// Own the mouse and accessibility action, keeping typing focus on the keys.
+private final class CaseTool:NSButton {
     let backdrop:NSView
     let icon:NSImageView
     init(_ index:Int) {
         let config=NSImage.SymbolConfiguration(pointSize:11.5,weight:.semibold)
-        let symbol=["xmark","minus","speaker.slash.fill","gearshape.fill"][index]
+        let symbol=["xmark","minus","stop.fill","gearshape.fill"][index]
         let image=NSImage(systemSymbolName:symbol,accessibilityDescription:nil)!.withSymbolConfiguration(config)!
         icon=NSImageView(image:image)
         icon.imageAlignment = .alignCenter
@@ -58,11 +63,29 @@ private final class CaseTool:NSView {
             backdrop=blur
         }
         super.init(frame:.zero)
+        tag=index
+        title=""
+        isBordered=false
+        focusRingType = .none
+        refusesFirstResponder=true
+        setButtonType(.momentaryChange)
         addSubview(backdrop)
+        localize()
         isHidden=true
     }
     required init?(coder:NSCoder){fatalError()}
-    override func hitTest(_ point:NSPoint)->NSView? {nil}
+    func localize() {
+        let titles=[L("Close instrument","Закрыть инструмент"),L("Minimize","Свернуть"),
+                    L("Stop all notes, playback and recording","Остановить все ноты, воспроизведение и запись"),
+                    L("Settings","Настройки")]
+        setAccessibilityLabel(titles[tag])
+        toolTip=titles[tag]+"  "+["⌘W","⌘M","Esc","⌘,"][tag]
+    }
+    override var isHighlighted:Bool {
+        didSet {backdrop.alphaValue=isHighlighted ? 0.62 : 1}
+    }
+    override func acceptsFirstMouse(for event:NSEvent?)->Bool {true}
+    override func hitTest(_ point:NSPoint)->NSView? {super.hitTest(point) == nil ? nil : self}
     override func layout() {
         super.layout()
         backdrop.frame=bounds
@@ -134,7 +157,11 @@ final class PlayingSurface:NSView {
         wantsLayer=true
         layer?.isOpaque=false
         autoresizingMask=[.width,.height]
-        for tool in caseTools {addSubview(tool)}
+        for tool in caseTools {
+            tool.target=self
+            tool.action=#selector(useTool(_:))
+            addSubview(tool)
+        }
         model.refresh = { [weak self] in self?.update() }
         notifyLayout = NotificationCenter.default.addObserver(forName:NSTextInputContext.keyboardSelectionDidChangeNotification,object:nil,queue:.main) { [weak self] _ in
             self?.reloadLabels()
@@ -142,7 +169,17 @@ final class PlayingSurface:NSView {
         update()
     }
     required init?(coder:NSCoder){fatalError()}
+    @objc private func useTool(_ sender:NSButton) {
+        switch sender.tag {
+        case 0:window?.performClose(sender)
+        case 1:window?.miniaturize(sender)
+        case 2:panic()
+        case 3:openMapping(nil)
+        default:break
+        }
+    }
     func reloadLabels() {
+        caseTools.forEach{$0.localize()}
         printLayer.names=bindings.keys.map(KeyLegend.label)
         needsDisplay=true
     }
@@ -160,7 +197,7 @@ final class PlayingSurface:NSView {
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
         if let watch { removeTrackingArea(watch) }
-        let area=NSTrackingArea(rect:.zero,options:[.activeInKeyWindow,.inVisibleRect,.mouseEnteredAndExited,.mouseMoved],owner:self,userInfo:nil)
+        let area=NSTrackingArea(rect:.zero,options:[.activeInActiveApp,.inVisibleRect,.mouseEnteredAndExited,.mouseMoved],owner:self,userInfo:nil)
         watch=area;addTrackingArea(area)
     }
     func resetInput(_ notify:Bool=false) {
@@ -212,9 +249,11 @@ final class PlayingSurface:NSView {
         for i in 0..<4 where inBox(p,Layout.button(i),62,39) {return i+33}
         return nil
     }
+    override func mouseEntered(with event:NSEvent) {mouseMoved(with:event)}
     override func mouseMoved(with event:NSEvent) {
         let p=point(event)
-        let tools = p.y < 42 || (p.x>1140 && p.y>690)
+        let local=convert(event.locationInWindow,from:nil)
+        let tools = local.y < max(42,caseTools[0].frame.maxY+5) || (p.x>1140 && p.y>690)
         let item=control(p)
         if tools != printLayer.toolsVisible || item != printLayer.hover {
             revealTools(tools);hover(item);needsDisplay=true
@@ -242,13 +281,11 @@ final class PlayingSurface:NSView {
         let p=point(event)
         window?.makeFirstResponder(self)
         origin=NSEvent.mouseLocation;start=p;originalFrame=window?.frame ?? .zero
-        if let i=caseTools.firstIndex(where:{!$0.isHidden && $0.frame.contains(convert(event.locationInWindow,from:nil))}) {
-            switch i {
-            case 0:window?.performClose(nil)
-            case 1:window?.miniaturize(nil)
-            case 2:panic()
-            default:openMapping(nil)
-            }
+        // The first click on entry may arrive before the first tracking event.
+        let local=convert(event.locationInWindow,from:nil)
+        if let tool=caseTools.first(where:{$0.frame.contains(local)}) {
+            revealTools(true)
+            useTool(tool)
             return
         }
         if p.x>1150 && p.y>695 {drag = .resize;return}

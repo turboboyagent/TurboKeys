@@ -92,7 +92,7 @@ private final class Fake:VoiceOutput {
         let example=URL(fileURLWithPath:".build/example.tbkeys")
         try demo.save(example)
         let url=URL(fileURLWithPath:".build/example.wav")
-        let resources=URL(fileURLWithPath:"build/Turboboy Keys.app/Contents/Resources/FreePats")
+        let resources=URL(fileURLWithPath:"build/TurboCase.app/Contents/Resources/FreePats")
         try Bounce.write(Song.read(example),resources:resources,to:url)
         let wav=try AVAudioFile(forReading:url)
         precondition(wav.length==Int64((48000*60.0/104*8).rounded()))

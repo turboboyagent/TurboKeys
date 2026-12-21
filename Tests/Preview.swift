@@ -8,6 +8,11 @@ import SceneKit
         let m=Instrument(studio)
         let pr=PrintLayer(m, Bindings())
         pr.names=Action.codes.map(KeyLegend.label)
+        // Keep the published English screenshot on the default QWERTY layout.
+        if LanguageSettings.shared.resolved == .en {
+            pr.names.replaceSubrange(0..<25, with:Array("ZSXDCVGBHNJMQ2W3ER5T6Y7UI").map(String.init))
+            pr.names.replaceSubrange(25..<33, with:["Space","A","F","K","L",";","'","/"])
+        }
         for (name,theme) in zip(["ready","malachite","walnut","maple","chord"],Finish.allCases+[.ivory]) {
             if name=="chord" {for n in [0,4,7] {m.press(n,action:n)};m.adjust(0,to:0.87)}
             h.apply(theme);pr.finish=theme

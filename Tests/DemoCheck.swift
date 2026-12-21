@@ -7,8 +7,11 @@ import AVFoundation
         let assets=URL(fileURLWithPath:"references/vendor/FreePats")
         let out=URL(fileURLWithPath:".build/demos",isDirectory:true)
         try FileManager.default.createDirectory(at:out,withIntermediateDirectories:true)
-        precondition(catalog.count==3 && Set(catalog.map{$0.name}).count==3)
+        precondition(catalog.count==5 && Set(catalog.map{$0.name}).count==catalog.count)
         for demo in catalog {
+            if ["Redline","Iron Tide"].contains(demo.name) {
+                precondition(demo.song.tracks.count>=7 && demo.song.tracks.allSatisfy{!$0.muted && !$0.events.isEmpty})
+            }
             let url=out.appendingPathComponent(demo.name+".wav")
             try Bounce.write(demo.song,resources:assets,to:url)
             let file=try AVAudioFile(forReading:url)
@@ -64,13 +67,13 @@ import AVFoundation
         studio.setDemoSpeed(100)
         studio.record()
         precondition(!studio.recording && studio.cycleDemos)
-        for i in [1,2,0] {
+        for i in Array(catalog.indices.dropFirst()) + [0] {
             advance((32-studio.position)*60/studio.demoBPM+0.05)
             precondition(studio.demo?.name==catalog[i].name && studio.playing)
         }
-        studio.playDemo(2,cycle:false)
+        studio.playDemo(catalog.count-1,cycle:false)
         advance(32*60/studio.demoBPM+0.1)
-        precondition(studio.demo?.name==catalog[2].name)
+        precondition(studio.demo?.name==catalog.last?.name)
         model.panic()
         precondition(studio.demo==nil && studio.player.notes.isEmpty && !studio.playing)
         precondition(studio.project==saved && studio.fileURL==url && studio.dirty && !studio.repeatLoop)

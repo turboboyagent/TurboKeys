@@ -311,6 +311,6 @@ final class Instrument {
         pitch=0;lfo=0;stickyShift=false;hold=false; taps=[]
         output.silence()
         toast?.invalidate();message=nil
-        if notify {show(L("All notes", "Все ноты"),L("Off", "Выкл"))} else {refresh()}
+        if notify {show(L("Stopped", "Стоп"),L("All sounds","Все звуки"))} else {refresh()}
     }
 }

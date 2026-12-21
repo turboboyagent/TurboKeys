@@ -40,7 +40,7 @@ import UniformTypeIdentifiers
                             backing:.buffered,defer:false)
         casing.isOpaque=false;casing.backgroundColor = .clear
         casing.hasShadow=true
-        casing.title="Turboboy Keys"
+        casing.title="TurboCase"
         casing.acceptsMouseMovedEvents=true
         casing.isReleasedWhenClosed=false
         casing.collectionBehavior = [.fullScreenNone]
@@ -174,7 +174,7 @@ import UniformTypeIdentifiers
         let editor=Editor(surface)
         editor.selection=index
         let win=MapWindow(contentRect:NSRect(x:0,y:0,width:732,height:600),styleMask:[.titled,.closable],backing:.buffered,defer:false)
-        win.title=L("Turboboy Keys  ·  Settings", "Turboboy Keys  ·  Настройки")
+        win.title=L("TurboCase  ·  Settings", "TurboCase  ·  Настройки")
         win.isReleasedWhenClosed=false
         win.contentViewController=NSHostingController(rootView:Assignments(editor:editor))
         win.editor=editor;win.delegate=self
@@ -195,7 +195,7 @@ import UniformTypeIdentifiers
         deck?.orderOut(nil)
         if let manual,manual.isVisible {manual.makeKeyAndOrderFront(nil);return}
         let win=NSWindow(contentRect:NSRect(x:0,y:0,width:580,height:574),styleMask:[.titled,.closable,.miniaturizable],backing:.buffered,defer:false)
-        win.title=L("Turboboy Keys  ·  Guide", "Turboboy Keys  ·  Инструкция")
+        win.title=L("TurboCase  ·  Guide", "TurboCase  ·  Инструкция")
         win.isReleasedWhenClosed=false
         let view=Guide(keys:surface.bindings.keys){ [weak self] in
             self?.manual?.close()
@@ -223,7 +223,7 @@ import UniformTypeIdentifiers
         let win=DeckPanel(contentRect:NSRect(x:0,y:0,width:440,height:548),styleMask:[.titled,.closable,.nonactivatingPanel,.utilityWindow],backing:.buffered,defer:false)
         win.isFloatingPanel=true;win.becomesKeyOnlyIfNeeded=true
         win.isReleasedWhenClosed=false;win.hidesOnDeactivate=true
-        win.title=L("Turboboy Keys  ·  Studio", "Turboboy Keys  ·  Студия")
+        win.title=L("TurboCase  ·  Studio", "TurboCase  ·  Студия")
         let view=Deck(studio:studio,wave:{[weak self] in self?.wave()},save:{[weak self] in self?.saveAs()},
                       bounce:{[weak self] in self?.bounce()},help:{[weak self] in self?.guide()})
         win.contentViewController=NSHostingController(rootView:view)
@@ -274,7 +274,7 @@ import UniformTypeIdentifiers
     private func target(_ ext:String,_ title:String)->URL? {
         let panel=NSSavePanel()
         panel.title=title
-        let base=studio.fileURL?.deletingPathExtension().lastPathComponent ?? "TurboboyKeys"
+        let base=studio.fileURL?.deletingPathExtension().lastPathComponent ?? "TurboCase"
         panel.nameFieldStringValue=base+"."+ext
         panel.allowedContentTypes=[UTType(filenameExtension:ext) ?? .data]
         panel.canCreateDirectories=true
@@ -385,6 +385,9 @@ import UniformTypeIdentifiers
             surface.model.show(L("Loaded", "Загружено"),L("Tracks \(value.tracks.count)","Дорожек \(value.tracks.count)"))
         } catch {showError(error)}
     }
+    @objc private func closeActiveWindow() {
+        NSApp.keyWindow?.performClose(nil)
+    }
     @objc private func finishMusic(){stopWave();surface.resetInput(true)}
     @objc private func appearance(_ sender:NSMenuItem) {
         guard let theme=Finish(rawValue:sender.tag) else {return}
@@ -400,15 +403,40 @@ import UniformTypeIdentifiers
     }
     private func refreshLanguage() {
         menu()
-        settings?.title=L("Turboboy Keys  ·  Settings", "Turboboy Keys  ·  Настройки")
-        manual?.title=L("Turboboy Keys  ·  Guide", "Turboboy Keys  ·  Инструкция")
-        deck?.title=L("Turboboy Keys  ·  Studio", "Turboboy Keys  ·  Студия")
+        settings?.title=L("TurboCase  ·  Settings", "TurboCase  ·  Настройки")
+        manual?.title=L("TurboCase  ·  Guide", "TurboCase  ·  Инструкция")
+        deck?.title=L("TurboCase  ·  Studio", "TurboCase  ·  Студия")
         surface.reloadLabels()
         settings?.editor?.names=surface.printLayer.names
     }
     @objc private func changeLanguage(_ sender:NSMenuItem) {
         guard let value=sender.representedObject as? AppLanguage else {return}
         LanguageSettings.shared.select(value)
+    }
+
+    private static let profiles = [
+        ("GitHub", URL(string:"https://github.com/turboboyagent")!),
+        ("Twitter / X", URL(string:"https://x.com/turb0_boy")!)
+    ]
+    @objc private func profile(_ sender:NSMenuItem) {
+        guard Self.profiles.indices.contains(sender.tag) else {return}
+        NSWorkspace.shared.open(Self.profiles[sender.tag].1)
+    }
+    @objc private func about() {
+        let credits=NSMutableAttributedString(string:L("Developed by TurboBoy","Разработчик · TurboBoy")+"\n")
+        for (index,profile) in Self.profiles.enumerated() {
+            if index>0 {credits.append(NSAttributedString(string:"   ·   "))}
+            credits.append(NSAttributedString(string:profile.0,attributes:[
+                .link:profile.1,.foregroundColor:NSColor.linkColor,
+                .underlineStyle:NSUnderlineStyle.single.rawValue
+            ]))
+        }
+        let paragraph=NSMutableParagraphStyle()
+        paragraph.alignment = .center
+        paragraph.lineSpacing=6
+        credits.addAttributes([.paragraphStyle:paragraph,.font:NSFont.systemFont(ofSize:13)],
+                              range:NSRange(location:0,length:credits.length))
+        NSApp.orderFrontStandardAboutPanel(options:[.credits:credits])
     }
 
     private func menu() {
@@ -418,8 +446,17 @@ import UniformTypeIdentifiers
             let menu=NSMenu(title:title);item.submenu=menu;bar.addItem(item)
             return menu
         }
-        let app=submenu("Turboboy Keys")
-        app.addItem(withTitle:L("About Turboboy Keys", "О программе Turboboy Keys"),action:#selector(NSApplication.orderFrontStandardAboutPanel(_:)),keyEquivalent:"")
+        let app=submenu("TurboCase")
+        app.addItem(withTitle:L("About TurboCase", "О программе TurboCase"),action:#selector(about),keyEquivalent:"").target=self
+        let profiles=NSMenu(title:L("Developer · TurboBoy","Разработчик · TurboBoy"))
+        app.addItem(withTitle:profiles.title,action:nil,keyEquivalent:"").submenu=profiles
+        for (index,profile) in Self.profiles.enumerated() {
+            let item=profiles.addItem(withTitle:profile.0+"   @"+profile.1.lastPathComponent,
+                                      action:#selector(self.profile(_:)),keyEquivalent:"")
+            item.tag=index
+            item.target=self
+            item.toolTip=profile.1.absoluteString
+        }
         app.addItem(.separator())
         app.addItem(withTitle:L("Settings…", "Настройки…"),action:#selector(preferences),keyEquivalent:",").target=self
         let languageMenu=NSMenu(title:L("Language", "Язык"))
@@ -432,8 +469,8 @@ import UniformTypeIdentifiers
             item.state=LanguageSettings.shared.choice == language ? .on : .off
         }
         app.addItem(.separator())
-        app.addItem(withTitle:L("Hide Turboboy Keys", "Скрыть Turboboy Keys"),action:#selector(NSApplication.hide(_:)),keyEquivalent:"h")
-        app.addItem(withTitle:L("Quit Turboboy Keys", "Завершить Turboboy Keys"),action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
+        app.addItem(withTitle:L("Hide TurboCase", "Скрыть TurboCase"),action:#selector(NSApplication.hide(_:)),keyEquivalent:"h")
+        app.addItem(withTitle:L("Quit TurboCase", "Завершить TurboCase"),action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
         let file=submenu(L("File", "Файл"))
         file.addItem(withTitle:L("New Project", "Новый проект"),action:#selector(fresh),keyEquivalent:"n").target=self
         file.addItem(withTitle:L("Open “After Hours” Demo", "Открыть пример «After Hours»"),action:#selector(openDemo),keyEquivalent:"").target=self
@@ -484,7 +521,7 @@ import UniformTypeIdentifiers
         }
         window.addItem(.separator())
         window.addItem(withTitle:L("Minimize", "Свернуть"),action:#selector(NSWindow.performMiniaturize(_:)),keyEquivalent:"m")
-        window.addItem(withTitle:L("Close", "Закрыть"),action:#selector(NSWindow.performClose(_:)),keyEquivalent:"w")
+        window.addItem(withTitle:L("Close", "Закрыть"),action:#selector(closeActiveWindow),keyEquivalent:"w").target=self
         let help=submenu(L("Help", "Справка"))
         help.addItem(withTitle:L("Playing and Recording Guide", "Инструкция по игре и записи"),action:#selector(guide),keyEquivalent:"?").target=self
         NSApp.mainMenu=bar

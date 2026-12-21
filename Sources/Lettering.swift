@@ -138,14 +138,13 @@ final class PrintLayer {
             bevel(NSRect(x:r.minX+3,y:403,width:r.width-6,height:177+dy),2,[.black.withAlphaComponent(0.28),.clear,.white.withAlphaComponent(0.045)],90)
             line(CGPoint(x:r.minX+3,y:582+dy),CGPoint(x:r.maxX-3,y:582+dy),.white.withAlphaComponent(0.24),0.8)
         }
-        text("TURBOBOY",139,377,19,ink,.bold,kern:1.55)
-        text("KEYS",248,377,19,ink,.regular,kern:2)
-        text("25",302,377,14,ink,.bold,mono:true)
+        text("TurboCase",148,377,25,ink,.bold,kern:0.65)
+        text("25",258,377,14,ink,.bold,mono:true)
         for i in 0..<4 {
-            let x:CGFloat=346+CGFloat(i)*9
+            let x:CGFloat=293+CGFloat(i)*9
             line(CGPoint(x:x,y:384),CGPoint(x:x+5,y:370),NSColor(rgb:i<2 ? 0x04baa7 : 0xed874b),4)
         }
-        line(CGPoint(x:400,y:377),CGPoint(x:837,y:377),small.withAlphaComponent(0.35),1)
+        line(CGPoint(x:349,y:377),CGPoint(x:837,y:377),small.withAlphaComponent(0.35),1)
         text("POLY  /  LOOP STUDIO",998,377,11,small,.semibold,kern:2)
         for i in 0..<4 {
             let p=Layout.button(i)

@@ -157,7 +157,7 @@ struct DemoPlayer:View {
     let demo:Demo
 
     var body:some View {
-        VStack(alignment:.leading,spacing:14) {
+        VStack(alignment:.leading,spacing:10) {
             HStack {
                 Label(L("Demo mode","Деморежим"),systemImage:"waveform").foregroundStyle(.teal).font(.headline)
                 Spacer()
@@ -166,7 +166,7 @@ struct DemoPlayer:View {
                 }.keyboardShortcut(.cancelAction)
             }
             HStack(alignment:.firstTextBaseline) {
-                Text(demo.name).font(.system(size:26,weight:.bold,design:.rounded))
+                Text(demo.name).font(.system(size:24,weight:.bold,design:.rounded))
                 Spacer()
                 Text(String(format:"%.1f BPM",studio.demoBPM)).foregroundStyle(.secondary).monospacedDigit()
             }
@@ -179,19 +179,19 @@ struct DemoPlayer:View {
             }
             VStack(alignment:.leading,spacing:6) {
                 Text(L("Keys to play","Клавиши для игры")).font(.caption).foregroundStyle(.secondary)
-                HStack(spacing:6) {
+                HStack(spacing:4) {
                     let keys=studio.player.notes.keys.sorted()
                     if keys.isEmpty {Text("—").foregroundStyle(.secondary)}
                     ForEach(keys,id:\.self) {note in
                         Text(studio.demoKeys(note)).font(.system(size:15,weight:.bold,design:.rounded))
-                            .frame(minWidth:32,minHeight:31)
-                            .padding(.horizontal,4)
+                            .lineLimit(1).minimumScaleFactor(0.65)
+                            .frame(width:keys.count>8 ? 25 : 35,height:31)
                             .background(.teal.opacity(0.23),in:RoundedRectangle(cornerRadius:7))
                     }
                     Spacer()
                     Text(studio.beatLabel).monospacedDigit().foregroundStyle(.secondary)
                 }.frame(height:34)
-            }.padding(12).background(.primary.opacity(0.045),in:RoundedRectangle(cornerRadius:12))
+            }.padding(9).background(.primary.opacity(0.045),in:RoundedRectangle(cornerRadius:12))
             HStack {
                 Text(L("Playlist","Мелодии")).font(.headline)
                 Spacer()
@@ -199,6 +199,7 @@ struct DemoPlayer:View {
                     Label(L("Loop all","Все по кругу"),systemImage:"repeat")
                 }.toggleStyle(.button).tint(.teal)
             }
+            VStack(spacing:5) {
             ForEach(studio.demos.indices,id:\.self) { i in
                 let entry=studio.demos[i]
                 let current=entry.name==demo.name
@@ -207,11 +208,12 @@ struct DemoPlayer:View {
                         Image(systemName:current ? "waveform" : "play.fill").frame(width:22).foregroundStyle(.teal)
                         Text(entry.name).font(.headline)
                         Spacer()
-                        Text(Patch.names[entry.song.tracks.last?.tone?.patch ?? 0]).foregroundStyle(.secondary)
+                        Text(L("\(entry.song.tracks.count) tracks","Дорожек · \(entry.song.tracks.count)")).font(.callout).foregroundStyle(.secondary)
                         Text(String(entry.song.bpm)).monospacedDigit().frame(width:32,alignment:.trailing)
-                    }.padding(.horizontal,10).frame(height:43)
+                    }.padding(.horizontal,10).frame(height:34)
                         .background(current ? .teal.opacity(0.15) : .primary.opacity(0.04),in:RoundedRectangle(cornerRadius:9))
                 }.buttonStyle(.plain)
+            }
             }
             Text(L("Select a title to repeat just that tune. Play along or choose Demos → Open as Project to edit the tracks. Esc stops playback.",
                    "Нажми на название, чтобы повторять одну мелодию. Играй вместе с ней или выбери «Демо → Открыть как проект» для работы с дорожками. Esc останавливает игру."))
@@ -258,7 +260,7 @@ struct Deck:View {
                 Button {studio.playDemo(0,cycle:true)} label:{
                     Image(systemName:"music.note.list")
                 }.buttonStyle(.plain).disabled(!studio.canDemo || studio.demos.isEmpty)
-                    .help(L("Play all three demos   ⇧⌘D","Играть три демо по кругу   ⇧⌘D"))
+                    .help(L("Play all demos   ⇧⌘D","Играть все демо по кругу   ⇧⌘D"))
                 Button(action:help){Image(systemName:"questionmark.circle")}.buttonStyle(.plain).help(L("How to record a track", "Как записать партию"))
             }
             HStack(spacing:3) {
@@ -349,7 +351,7 @@ struct Deck:View {
                         .controlSize(.small).help(url.lastPathComponent)
                 }
             }
-            Text(studio.recordingURL==nil ? L("Live recordings are saved in Music / Turboboy Keys.", "Живая запись сохраняется в Музыка / Turboboy Keys.") : L("●  Recording performance to WAV", "●  Идёт запись исполнения в WAV"))
+            Text(studio.recordingURL==nil ? L("Live recordings are saved in Music / TurboCase.", "Живая запись сохраняется в Музыка / TurboCase.") : L("●  Recording performance to WAV", "●  Идёт запись исполнения в WAV"))
                 .font(.caption).foregroundStyle(studio.recordingURL==nil ? Color.secondary : .red)
         }.padding(16).frame(width:440,height:548)
     }
@@ -386,6 +388,9 @@ struct Guide:View {
                     entry(L("3   Control playback", "3   Управляй дорожками"), L(
                         "⌘↩ starts and stops playback. Click ↻ to toggle looping. Click the speaker to mute a track. Remove Last deletes the last take. Turn on “Click” to hear the metronome during playback. You always hear it when recording a track. Esc stops playback and recording.",
                         "⌘↩ запускает и останавливает круг. Кнопка ↻ переключает повтор. Динамик у дорожки приглушает её. «Убрать последнюю» удаляет последний дубль. «Клик» оставляет метроном при воспроизведении. Во время записи дорожки он включён всегда. Esc останавливает игру и запись."))
+                    entry(L("Window controls", "Кнопки окна"),L(
+                        "Move to the top edge. The square Stop button (Esc) releases held notes and stops loops, demos and WAV recording. The next note plays normally. The speaker on a track only mutes that track. Use × or ⌘W to close. You can save or cancel if the project has changes.",
+                        "Подведи курсор к верхнему краю. Квадрат «Стоп» (Esc) снимает удержанные ноты, останавливает луп, демо и запись WAV. Следующая нота прозвучит как обычно. Динамик у дорожки приглушает только её. Крестик или ⌘W закрывает окно. Если в проекте есть изменения, можно сохранить их или отменить закрытие."))
                     entry(L("Listen and play along","Послушай и сыграй вместе"),L(
                         "Choose Demos → Play All on Repeat (⇧⌘D) or choose a single tune. The keys and pads light up in time. Open Tracks (⌘L) for key hints and a speed of 50%, 75% or 100%. Esc stops playback. Your project stays open. Use Demos → Open as Project to edit a copy or mute a part and play it yourself.",
                         "Выбери «Демо → Играть все по кругу» (⇧⌘D) или одну мелодию. Клавиши и пэды подсвечиваются в ритм. В окне дорожек (⌘L) видны буквы клавиш и выбор скорости 50%, 75% или 100%. Esc остановит игру. Твой проект остаётся открытым. Через «Демо → Открыть как проект» можно изменить копию, заглушить одну из партий и сыграть её самому."))
@@ -402,8 +407,8 @@ struct Guide:View {
                         "A .tbkeys project stores hits, notes, durations, tempo, mute states, track settings and imported sounds. Reopen it with ⌘O. To use a different loop length, choose File → New Project.",
                         "Проект .tbkeys хранит удары, ноты, длительности, темп, приглушение, настройки партий и собственные сэмплы. ⌘O откроет его снова. Чтобы начать с другой длиной круга, выбери «Файл → Новый проект»."))
                     entry(L("Save your music   ⇧⌘R  or  ⌘E", "Сохранить музыку   ⇧⌘R  или  ⌘E"), L(
-                        "Press ⇧⌘R to record your whole performance for up to four hours, including improvisations over a loop. Press ⇧⌘R again to finish. Find the WAV in Music / Turboboy Keys. Switching apps ends the recording. The microphone and metronome are excluded. Use ⌘E to export one cycle of the unmuted tracks.",
-                        "⇧⌘R включает запись всего исполнения. Играй сколько хочешь до четырёх часов, меняй звук и запускай круги. Нажми ⇧⌘R ещё раз. WAV появится в папке «Музыка / Turboboy Keys». При переходе в другое приложение запись завершится. Микрофон и метроном в файл не попадают. ⌘E отдельно сохранит один ровный круг из слышимых дорожек с текущим звуком. Чтобы записать всю импровизацию поверх круга, используй ⇧⌘R."))
+                        "Press ⇧⌘R to record your whole performance for up to four hours, including improvisations over a loop. Press ⇧⌘R again to finish. Find the WAV in Music / TurboCase. Switching apps ends the recording. The microphone and metronome are excluded. Use ⌘E to export one cycle of the unmuted tracks.",
+                        "⇧⌘R включает запись всего исполнения. Играй сколько хочешь до четырёх часов, меняй звук и запускай круги. Нажми ⇧⌘R ещё раз. WAV появится в папке «Музыка / TurboCase». При переходе в другое приложение запись завершится. Микрофон и метроном в файл не попадают. ⌘E отдельно сохранит один ровный круг из слышимых дорожек с текущим звуком. Чтобы записать всю импровизацию поверх круга, используй ⇧⌘R."))
                     Divider()
                     entry(L("Panel", "Панель"), L(
                         "Scroll over a knob or fader to adjust it. Hold ⌥ for finer control, drag vertically or double-click to reset. The black dial selects a preset. The strips on the right control pitch bend and vibrato. Click the display or press ⌘K to remap the keys.",

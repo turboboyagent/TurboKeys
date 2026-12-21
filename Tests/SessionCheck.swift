@@ -3,7 +3,7 @@ import AVFoundation
 
 @main enum SessionCheck {
     static func main() throws {
-        let resources=URL(fileURLWithPath:"build/Turboboy Keys.app/Contents/Resources/FreePats")
+        let resources=URL(fileURLWithPath:"build/TurboCase.app/Contents/Resources/FreePats")
         let sound=Sound()
         try sound.prepare(resources:resources,offline:true)
         let engine=sound.engine

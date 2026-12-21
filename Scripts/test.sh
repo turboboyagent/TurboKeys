@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ./Scripts/mixer.sh
-if [[ ! -x "build/Turboboy Keys.app/Contents/MacOS/TurboboyKeys" ]]; then ./Scripts/build.sh; fi
+if [[ ! -x "build/TurboCase.app/Contents/MacOS/TurboCase" ]]; then ./Scripts/build.sh; fi
 mkdir -p .build
 base=(Sources/Localization.swift Sources/Recovery.swift Sources/Studio.swift Sources/Sound.swift Sources/Instrument.swift Sources/Recording.swift)
 check() {
@@ -23,6 +23,6 @@ check AudioCheck
 check PressureCheck Sources/Finish.swift Sources/Hardware.swift Sources/Lettering.swift
 check Preview Sources/Finish.swift Sources/Hardware.swift Sources/Lettering.swift Sources/Panel.swift
 check DeckCheck Sources/Finish.swift Sources/Hardware.swift Sources/Lettering.swift Sources/Panel.swift Sources/Deck.swift Sources/Assignments.swift
-"build/Turboboy Keys.app/Contents/MacOS/TurboboyKeys" --check-bundle
+"build/TurboCase.app/Contents/MacOS/TurboCase" --check-bundle
 plutil -lint Info.plist
-codesign --verify --strict "build/Turboboy Keys.app"
+codesign --verify --strict "build/TurboCase.app"

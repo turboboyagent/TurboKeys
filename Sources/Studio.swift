@@ -191,13 +191,13 @@ final class Playback {
 }
 
 struct Demo {
-    static let names = ["After Hours", "Glass Garden", "Neon Run"]
+    static let names = ["After Hours", "Glass Garden", "Neon Run", "Redline", "Iron Tide"]
     let name:String
     let song:Song
     static func read(from folder:URL) throws -> [Demo] {
         try names.map { name in
             let song=try Song.read(folder.appendingPathComponent(name+".tbkeys"))
-            guard song.tracks.count==3, song.clips?.isEmpty != false, song.tracks.allSatisfy({ take in
+            guard !song.tracks.isEmpty, song.clips?.isEmpty != false, song.tracks.allSatisfy({ take in
                 take.events.allSatisfy { $0.end == nil ? (0..<8).contains($0.index) : (48...72).contains($0.index) }
             }) else {throw CocoaError(.fileReadCorruptFile)}
             return Demo(name:name,song:song)

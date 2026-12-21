@@ -11,7 +11,7 @@ enum BundleCheck {
         try sound.prepare(resources:root.appendingPathComponent("FreePats"),offline:true)
         let engine=sound.engine
         defer {engine.stop()}
-        guard let pcm=AVAudioPCMBuffer(pcmFormat:engine.manualRenderingFormat,frameCapacity:512),demos.count==3 else {throw MusicError.bank}
+        guard let pcm=AVAudioPCMBuffer(pcmFormat:engine.manualRenderingFormat,frameCapacity:512),demos.count==Demo.names.count else {throw MusicError.bank}
         func verify() throws {
             var power:Double=0
             for _ in 0..<12 {
@@ -36,6 +36,6 @@ enum BundleCheck {
             for (j,v) in Patch.initial[i].enumerated() {sound.change(j,v)}
             for n in 48...72 {sound.on(n,88);try verify()}
         }
-        print("PASS three bundled demos, 40 pad sounds, 25 notes x 5 patches")
+        print("PASS \(demos.count) bundled demos, 40 pad sounds, 25 notes x 5 patches")
     }
 }
