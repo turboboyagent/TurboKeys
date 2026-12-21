@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>TurboboyKeys</string>
+<key>CFBundleName</key><string>Turboboy Keys</string>
+<key>CFBundleIdentifier</key><string>io.github.turboboyagent.keys</string>
+<key>CFBundleShortVersionString</key><string>0.4.0</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string><string>ru</string></array>
+<key>CFBundleIconFile</key><string>TurboboyKeys.icns</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>CFBundleDocumentTypes</key>
+<array><dict>
+    <key>CFBundleTypeName</key><string>Turboboy Keys Project</string>
+    <key>CFBundleTypeRole</key><string>Editor</string>
+    <key>LSItemContentTypes</key><array><string>io.github.turboboyagent.keys.project</string></array>
+</dict></array>
+<key>UTExportedTypeDeclarations</key>
+<array><dict>
+    <key>UTTypeIdentifier</key><string>io.github.turboboyagent.keys.project</string>
+    <key>UTTypeConformsTo</key><array><string>public.json</string></array>
+    <key>UTTypeDescription</key><string>Turboboy Keys Project</string>
+    <key>UTTypeTagSpecification</key><dict>
+        <key>public.filename-extension</key><array><string>tbkeys</string></array>
+    </dict>
+</dict></array>
+</dict></plist>
